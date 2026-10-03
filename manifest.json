@@ -1,0 +1,756 @@
+{
+  "plugin_id": "xy_control",
+  "name": "流程逻辑与循环控制 (Control Flow)",
+  "version": "0.51.0",
+  "group": "Control",
+  "group_icon": "🔀",
+  "description": "提供自动化流程中的如果/否则条件判断、循环重复执行、变量赋值计算、调用独立子流程与出错自动重试等核心控制能力",
+  "actions": [
+    {
+      "tag": "Invoke",
+      "display_name": "调用子包 (Invoke)",
+      "icon": "🚀",
+      "platforms": "All",
+      "description": "调用已保存的独立子流程，支持传入参数并获取执行结果，方便模块化复用",
+      "keywords": [
+        "调用子包",
+        "调用子流程",
+        "子包",
+        "子流程",
+        "模块复用",
+        "invoke",
+        "call package",
+        "subflow",
+        "subroutine"
+      ],
+      "fields": [
+        {
+          "name": "package_id",
+          "display_name": "子包名称 (Package)",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "目标子流程包名称 (tabs.package=true)"
+        },
+        {
+          "name": "in_args",
+          "display_name": "输入参数 (In Args)",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "{}",
+          "presets": [
+            "{}"
+          ],
+          "description": "传递给子包的 JSON 参数字典 (如: {\"order_id\": \"123\"})"
+        },
+        {
+          "name": "out_variable",
+          "display_name": "输出变量 (Out Var)",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "用于接收子包返回值的变量名 (可选)"
+        },
+        {
+          "name": "isolate_scope",
+          "display_name": "作用域隔离",
+          "intrinsic_type": "boolean",
+          "default_type": "boolean",
+          "default_value": "true",
+          "presets": [
+            "true",
+            "false"
+          ],
+          "description": "是否为子流程启用独立的局部变量作用域 (推荐 true)"
+        }
+      ]
+    },
+    {
+      "tag": "Break",
+      "display_name": "跳出循环 (Break)",
+      "icon": "🛑",
+      "platforms": "All",
+      "description": "立即终止并跳出当前的循环，或者提前退出流程",
+      "keywords": [
+        "跳出循环",
+        "中断循环",
+        "结束循环",
+        "提前退出",
+        "break",
+        "exit loop",
+        "terminate loop"
+      ],
+      "fields": [
+        {
+          "name": "break_type",
+          "display_name": "中断目标",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "loop",
+          "presets": [
+            "loop",
+            "subflow"
+          ],
+          "description": "选择跳出循环 (loop) 或退出子流程 (subflow)"
+        }
+      ]
+    },
+    {
+      "tag": "Continue",
+      "display_name": "继续下轮循环 (Continue)",
+      "icon": "⏭️",
+      "platforms": "All",
+      "description": "跳过当前循环剩余的步骤，直接开始下一次循环",
+      "keywords": [
+        "继续循环",
+        "下一次循环",
+        "跳过本轮",
+        "推进循环",
+        "continue",
+        "next iteration",
+        "skip iteration"
+      ],
+      "fields": []
+    },
+    {
+      "tag": "Return",
+      "display_name": "退出子包并返回值 (Return)",
+      "icon": "↩️",
+      "platforms": "All",
+      "description": "退出当前子流程，并把计算好的数据结果返回给上一级流程",
+      "keywords": [
+        "退出流程",
+        "返回结果",
+        "子包返回",
+        "返回值",
+        "提前返回",
+        "return",
+        "exit subflow",
+        "return value"
+      ],
+      "fields": [
+        {
+          "name": "return_value",
+          "display_name": "返回值",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "回传给调用方 (Invoke) 的结果值或变量表达式"
+        }
+      ]
+    },
+    {
+      "tag": "While",
+      "display_name": "条件循环 (While)",
+      "icon": "🔁",
+      "platforms": "All",
+      "description": "只要满足指定条件就一直重复执行，支持设置最大执行次数防止死循环",
+      "keywords": [
+        "while循环",
+        "条件循环",
+        "轮询等待",
+        "重复执行",
+        "循环",
+        "while",
+        "while loop",
+        "conditional loop",
+        "poll"
+      ],
+      "fields": [
+        {
+          "name": "condition",
+          "display_name": "循环条件",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "true",
+          "presets": [
+            "true",
+            "count < 10"
+          ],
+          "description": "循环继续执行的条件表达式或布尔变量"
+        },
+        {
+          "name": "max_iterations",
+          "display_name": "最大循环次数",
+          "intrinsic_type": "number",
+          "default_type": "number",
+          "default_value": "1000",
+          "presets": [
+            "100",
+            "1000",
+            "5000"
+          ],
+          "description": "防死循环最大迭代次数限制 (默认 1000)"
+        },
+        {
+          "name": "interval_ms",
+          "display_name": "循环间隔(毫秒)",
+          "intrinsic_type": "number",
+          "default_type": "number",
+          "default_value": "0",
+          "presets": [
+            "0",
+            "500",
+            "1000"
+          ],
+          "description": "每次循环迭代前的等待时间 (毫秒)"
+        }
+      ]
+    },
+    {
+      "tag": "For",
+      "display_name": "循环遍历 (For)",
+      "icon": "🔄",
+      "platforms": "All",
+      "description": "循环执行指定次数，或按数值范围、或逐个遍历列表中的每项内容",
+      "keywords": [
+        "循环",
+        "for循环",
+        "遍历",
+        "列表遍历",
+        "重复执行",
+        "for",
+        "for loop",
+        "iterate",
+        "foreach",
+        "loop"
+      ],
+      "fields": [
+        {
+          "name": "mode",
+          "display_name": "循环类型",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "count",
+          "presets": [
+            "count",
+            "range",
+            "foreach"
+          ],
+          "description": "循环模式: 次数 (count)、范围 (range) 或 集合遍历 (foreach)"
+        },
+        {
+          "name": "target",
+          "display_name": "循环目标 / 次数",
+          "intrinsic_type": "string",
+          "default_type": "number",
+          "default_value": "10",
+          "presets": [
+            "10",
+            "1..5",
+            "[]"
+          ],
+          "description": "循环次数 (如: 10) 或遍历对象 (如: {data_list})"
+        },
+        {
+          "name": "step",
+          "display_name": "步长 (Step)",
+          "intrinsic_type": "number",
+          "default_type": "number",
+          "default_value": "1",
+          "presets": [
+            "1",
+            "2"
+          ],
+          "description": "每次循环递增的数值 (默认 1)"
+        },
+        {
+          "name": "var_name",
+          "display_name": "当前项变量名 (可选)",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            "item",
+            "i"
+          ],
+          "description": "存储当前迭代项的变量名前缀 (默认自动以节点 ID 注入)"
+        }
+      ]
+    },
+    {
+      "tag": "If",
+      "display_name": "条件分支 (If)",
+      "icon": "🔀",
+      "platforms": "All",
+      "description": "判断条件是否成立（如等于、大于、小于或包含），成立则执行对应步骤",
+      "keywords": [
+        "如果",
+        "条件判断",
+        "分支",
+        "条件判断语句",
+        "if判断",
+        "if",
+        "condition",
+        "branch",
+        "compare"
+      ],
+      "fields": [
+        {
+          "name": "v1",
+          "display_name": "左操作数",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "需要比对的第一项数据或变量"
+        },
+        {
+          "name": "operator",
+          "display_name": "比较关系",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "==",
+          "presets": [
+            "==",
+            "!=",
+            ">",
+            "<",
+            ">=",
+            "<=",
+            "contains",
+            "not_contains",
+            "is_empty",
+            "is_not_empty"
+          ],
+          "description": "比较运算符"
+        },
+        {
+          "name": "v2",
+          "display_name": "右操作数",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "比对目标基准值或变量"
+        }
+      ]
+    },
+    {
+      "tag": "TryCatch",
+      "display_name": "异常捕获与重试 (TryCatch)",
+      "icon": "🩺",
+      "platforms": "All",
+      "description": "捕获流程执行中出现的错误并自动重试，出错时执行容错恢复步骤，防止流程中断",
+      "keywords": [
+        "捕获异常",
+        "异常处理",
+        "重试",
+        "错误重试",
+        "容错",
+        "try catch",
+        "retry",
+        "exception",
+        "error handling"
+      ],
+      "fields": [
+        {
+          "name": "retry_count",
+          "display_name": "失败重试次数",
+          "intrinsic_type": "number",
+          "default_type": "number",
+          "default_value": "0",
+          "presets": [
+            "0",
+            "1",
+            "3"
+          ],
+          "description": "当子动作执行失败时的自动重试次数 (0 表示不重试)"
+        },
+        {
+          "name": "retry_interval_ms",
+          "display_name": "重试间隔(毫秒)",
+          "intrinsic_type": "number",
+          "default_type": "number",
+          "default_value": "1000",
+          "presets": [
+            "500",
+            "1000",
+            "3000"
+          ],
+          "description": "两次重试之间的等待间隔时间"
+        },
+        {
+          "name": "error_variable",
+          "display_name": "错误信息变量名",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "error_message",
+          "presets": [
+            "error_message",
+            "err"
+          ],
+          "description": "捕获到异常时，用于保存错误描述的变量名"
+        }
+      ]
+    },
+    {
+      "tag": "Code",
+      "display_name": "执行脚本 (Code)",
+      "icon": "💻",
+      "platforms": "All",
+      "description": "在流程中直接运行一段 Python、PowerShell、CMD 或 Bash 脚本代码并获取输出结果",
+      "keywords": [
+        "执行代码",
+        "执行脚本",
+        "python",
+        "powershell",
+        "bash",
+        "cmd",
+        "shell脚本",
+        "嵌入代码",
+        "code",
+        "script",
+        "run script"
+      ],
+      "fields": [
+        {
+          "name": "script_type",
+          "display_name": "脚本解释器",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "auto",
+          "presets": [
+            "auto",
+            "python",
+            "powershell",
+            "cmd",
+            "bash"
+          ],
+          "description": "选择脚本类型: auto (系统自动判断), python, powershell, cmd, bash"
+        },
+        {
+          "name": "code",
+          "display_name": "脚本代码",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "内联执行的脚本源码 (支持 ${var} 变量插值)"
+        },
+        {
+          "name": "out_variable",
+          "display_name": "输出变量名",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            "output",
+            "res"
+          ],
+          "description": "存储脚本标准输出 (stdout) 的变量名 (可选)"
+        },
+        {
+          "name": "timeout_secs",
+          "display_name": "超时时间(秒)",
+          "intrinsic_type": "number",
+          "default_type": "number",
+          "default_value": "30",
+          "presets": [
+            "10",
+            "30",
+            "60"
+          ],
+          "description": "脚本执行超时时间 (秒)"
+        }
+      ]
+    },
+    {
+      "tag": "Assign",
+      "display_name": "变量赋值 / 计算 (Assign)",
+      "icon": "📝",
+      "platforms": "All",
+      "description": "给变量赋值或进行公式计算，用于暂存中间数据",
+      "keywords": [
+        "赋值",
+        "设置变量",
+        "计算变量",
+        "表达式计算",
+        "变量赋值",
+        "assign",
+        "set variable",
+        "expression",
+        "eval",
+        "calculate"
+      ],
+      "fields": [
+        {
+          "name": "target_variable",
+          "display_name": "目标变量名",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            "result",
+            "count",
+            "total"
+          ],
+          "description": "用于接收求值结果的目标变量名"
+        },
+        {
+          "name": "expression",
+          "display_name": "计算表达式 / 赋值内容",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "待计算的表达式或需要赋予的值 (支持 ${var} 变量插值)"
+        }
+      ]
+    },
+    {
+      "tag": "GroupAction",
+      "display_name": "操作组 (GroupAction)",
+      "icon": "📦",
+      "platforms": "All",
+      "description": "将多个步骤整理折叠为一个逻辑分组，让流程图更加清晰整洁",
+      "keywords": [
+        "操作组",
+        "步骤分组",
+        "逻辑块",
+        "代码折叠",
+        "序列",
+        "group",
+        "sequence",
+        "region",
+        "block"
+      ],
+      "fields": [
+        {
+          "name": "name",
+          "display_name": "分组名称",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "操作组",
+          "presets": [
+            "初始化阶段",
+            "数据处理",
+            "收尾清理"
+          ],
+          "description": "该操作组在画布中展示的标题"
+        },
+        {
+          "name": "description",
+          "display_name": "分组备注",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "该区块步骤的详细说明或注释"
+        }
+      ]
+    },
+    {
+      "tag": "ArithmeticCalculate",
+      "display_name": "算术运算 (ArithmeticCalculate)",
+      "icon": "➕",
+      "platforms": "All",
+      "description": "对两个数字进行加、减、乘、除或取余计算，并保存计算结果",
+      "keywords": [
+        "算术运算",
+        "四则运算",
+        "加减乘除",
+        "计算",
+        "加法",
+        "减法",
+        "乘法",
+        "除法",
+        "arithmetic",
+        "calculate",
+        "math",
+        "add",
+        "subtract",
+        "multiply",
+        "divide"
+      ],
+      "fields": [
+        {
+          "name": "src",
+          "display_name": "第一操作数",
+          "intrinsic_type": "string",
+          "default_type": "number",
+          "default_value": "0",
+          "presets": [],
+          "description": "运算的第一个数值或变量引用"
+        },
+        {
+          "name": "operator",
+          "display_name": "运算符",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "+",
+          "presets": [
+            "+",
+            "-",
+            "*",
+            "/",
+            "%"
+          ],
+          "description": "算术运算符 (+, -, *, /, %)"
+        },
+        {
+          "name": "tgt",
+          "display_name": "第二操作数",
+          "intrinsic_type": "string",
+          "default_type": "number",
+          "default_value": "0",
+          "presets": [],
+          "description": "运算的第二个数值或变量引用"
+        },
+        {
+          "name": "out_variable",
+          "display_name": "输出变量名",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            "result",
+            "total"
+          ],
+          "description": "用于接收计算结果的变量名 (可选)"
+        }
+      ]
+    },
+    {
+      "tag": "RelationalOperator",
+      "display_name": "关系运算 (RelationalOperator)",
+      "icon": "⚖️",
+      "platforms": "All",
+      "description": "对比两项数据是否相等、大于或小于，输出判断结果 (是或否)",
+      "keywords": [
+        "关系运算",
+        "比较运算",
+        "大小比较",
+        "等于",
+        "不等于",
+        "包含",
+        "relational",
+        "compare",
+        "equal",
+        "greater",
+        "less"
+      ],
+      "fields": [
+        {
+          "name": "src",
+          "display_name": "第一操作数",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "比对的第一项数据或变量"
+        },
+        {
+          "name": "operator",
+          "display_name": "运算符",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "==",
+          "presets": [
+            "==",
+            "!=",
+            ">",
+            "<",
+            ">=",
+            "<=",
+            "contains"
+          ],
+          "description": "关系运算符"
+        },
+        {
+          "name": "tgt",
+          "display_name": "第二操作数",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "比对的第二项数据或基准值"
+        },
+        {
+          "name": "out_variable",
+          "display_name": "输出变量名",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            "is_match"
+          ],
+          "description": "存储布尔比对结果 (1 或 0) 的变量名 (可选)"
+        }
+      ]
+    },
+    {
+      "tag": "LogicalOperator",
+      "display_name": "逻辑运算 (LogicalOperator)",
+      "icon": "🔣",
+      "platforms": "All",
+      "description": "对多个条件进行并且 (AND)、或者 (OR) 或取反 (NOT) 的逻辑组合计算",
+      "keywords": [
+        "逻辑运算",
+        "且或非",
+        "与或非",
+        "AND",
+        "OR",
+        "XOR",
+        "NOT",
+        "logical",
+        "boolean",
+        "logic"
+      ],
+      "fields": [
+        {
+          "name": "src",
+          "display_name": "第一操作数",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "true",
+          "presets": [
+            "true",
+            "false"
+          ],
+          "description": "第一个布尔条件值 (支持 1/0, true/false, 变量引用)"
+        },
+        {
+          "name": "operator",
+          "display_name": "逻辑运算符",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "AND",
+          "presets": [
+            "AND",
+            "OR",
+            "XOR",
+            "NOT"
+          ],
+          "description": "逻辑运算符 (AND, OR, XOR, NOT)"
+        },
+        {
+          "name": "tgt",
+          "display_name": "第二操作数",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "true",
+          "presets": [
+            "true",
+            "false"
+          ],
+          "description": "第二个布尔条件值 (NOT 运算忽略此项)"
+        },
+        {
+          "name": "out_variable",
+          "display_name": "输出变量名",
+          "intrinsic_type": "string",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [
+            "result"
+          ],
+          "description": "用于接收布尔运算结果的变量名 (可选)"
+        }
+      ]
+    }
+  ]
+}

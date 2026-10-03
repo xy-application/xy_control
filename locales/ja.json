@@ -1,0 +1,63 @@
+{
+  "name": "流程逻辑与循环控制 (Control Flow)",
+  "description": "提供自动化流程中的如果/否则条件判断、循环重复执行、变量赋值计算、调用独立子流程与出错自动重试等核心控制能力",
+  "group": "制御フロー",
+  "actions": {
+    "Invoke": {
+      "display_name": "サブルーチン呼出 (Invoke)",
+      "description": "调用已保存的独立子流程，支持传入参数并获取执行结果，方便模块化复用"
+    },
+    "Break": {
+      "display_name": "ループ脱出 (Break)",
+      "description": "立即终止并跳出当前的循环，或者提前退出流程"
+    },
+    "Continue": {
+      "display_name": "ループ継続 (Continue)",
+      "description": "跳过当前循环剩余的步骤，直接开始下一次循环"
+    },
+    "Return": {
+      "display_name": "リターン (Return)",
+      "description": "退出当前子流程，并把计算好的数据结果返回给上一级流程"
+    },
+    "While": {
+      "display_name": "条件ループ (While)",
+      "description": "只要满足指定条件就一直重复执行，支持设置最大执行次数防止死循环"
+    },
+    "For": {
+      "display_name": "繰り返し (For)",
+      "description": "循环执行指定次数，或按数值范围、或逐个遍历列表中的每项内容"
+    },
+    "If": {
+      "display_name": "条件分岐 (If)",
+      "description": "判断条件是否成立（如等于、大于、小于或包含），成立则执行对应步骤"
+    },
+    "TryCatch": {
+      "display_name": "例外捕捉 (TryCatch)",
+      "description": "捕获流程执行中出现的错误并自动重试，出错时执行容错恢复步骤，防止流程中断"
+    },
+    "Code": {
+      "display_name": "コード実行 (Code)",
+      "description": "在流程中直接运行一段 Python、PowerShell、CMD 或 Bash 脚本代码并获取输出结果"
+    },
+    "Assign": {
+      "display_name": "変数代入 (Assign)",
+      "description": "给变量赋值或进行公式计算，用于暂存中间数据"
+    },
+    "GroupAction": {
+      "display_name": "アクション統合 (GroupAction)",
+      "description": "将多个步骤整理折叠为一个逻辑分组，让流程图更加清晰整洁"
+    },
+    "ArithmeticCalculate": {
+      "display_name": "算術演算 (ArithmeticCalculate)",
+      "description": "对两个数字进行加、减、乘、除或取余计算，并保存计算结果"
+    },
+    "RelationalOperator": {
+      "display_name": "関係比較 (RelationalOperator)",
+      "description": "对比两项数据是否相等、大于或小于，输出判断结果 (是或否)"
+    },
+    "LogicalOperator": {
+      "display_name": "論理演算 (LogicalOperator)",
+      "description": "对多个条件进行并且 (AND)、或者 (OR) 或取反 (NOT) 的逻辑组合计算"
+    }
+  }
+}
