@@ -57,7 +57,27 @@
     },
     "LogicalOperator": {
       "display_name": "Logische Verknüpfung (LogicalOperator)",
-      "description": "对多个条件进行并且 (AND)、或者 (OR) 或取反 (NOT) 的逻辑组合计算"
+      "description": "Führt logische Verknüpfungen (UND, ODER, NICHT) über mehrere Bedingungen aus"
+    },
+    "Wait": {
+      "display_name": "Verzögerung (Wait)",
+      "description": "Pausiert die Ausführung für eine bestimmte Dauer (unterstützt Sekunden, Millisekunden oder Zufallsbereiche)"
+    },
+    "Exit": {
+      "display_name": "Workflow beenden (Exit)",
+      "description": "Beendet direkt die Ausführung der aktuellen Automatisierungs-Pipeline"
+    },
+    "Throw": {
+      "display_name": "Ausnahme auslösen (Throw)",
+      "description": "Löst eine benutzerdefinierte Geschäftsausnahme aus, um äußere TryCatch-Wiederherstellungszweige zu aktivieren"
+    },
+    "Switch": {
+      "display_name": "Mehrfachauswahl (Switch)",
+      "description": "Wertet Zielvariable oder Ausdruck aus und ruft den entsprechenden zugeordneten Subflow auf"
+    },
+    "Jump": {
+      "display_name": "Zu Label springen (Jump)",
+      "description": "Bedingungslos zum angegebenen Workflow-Schritt oder Label-Knoten springen"
     }
   }
 }

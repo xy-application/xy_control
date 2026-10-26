@@ -57,7 +57,27 @@
     },
     "LogicalOperator": {
       "display_name": "邏輯運算 (LogicalOperator)",
-      "description": "对多个条件进行并且 (AND)、或者 (OR) 或取反 (NOT) 的逻辑组合计算"
+      "description": "對多個條件進行並且 (AND)、或者 (OR) 或取反 (NOT) 的邏輯組合計算"
+    },
+    "Wait": {
+      "display_name": "延時等待 (Wait)",
+      "description": "暫停執行等待指定時間（支援秒數、毫秒或隨機範圍如 1..5 秒）"
+    },
+    "Exit": {
+      "display_name": "退出流程 (Exit)",
+      "description": "直接終止當前自動化工作流程管線的執行"
+    },
+    "Throw": {
+      "display_name": "拋出異常 (Throw)",
+      "description": "主動拋出自訂業務異常或錯誤訊號，觸發外層 TryCatch 容錯恢復分支"
+    },
+    "Switch": {
+      "display_name": "多路選擇分支 (Switch)",
+      "description": "評估目標變數或表達式，比對對應 Key 綁定的獨立子流程包並直接調用執行"
+    },
+    "Jump": {
+      "display_name": "跳轉標記 (Jump)",
+      "description": "跳轉到指定的工作流動作步驟或標籤處繼續執行"
     }
   }
 }

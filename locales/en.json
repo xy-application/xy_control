@@ -57,7 +57,27 @@
     },
     "LogicalOperator": {
       "display_name": "Logical Operator (LogicalOperator)",
-      "description": "对多个条件进行并且 (AND)、或者 (OR) 或取反 (NOT) 的逻辑组合计算"
+      "description": "Perform AND, OR, or NOT logical operations across multiple condition terms"
+    },
+    "Wait": {
+      "display_name": "Delay Wait (Wait)",
+      "description": "Pause execution for a specified duration (supports seconds, milliseconds, or random ranges like 1..5s)"
+    },
+    "Exit": {
+      "display_name": "Exit Workflow (Exit)",
+      "description": "Directly terminate execution of the current automation workflow pipeline"
+    },
+    "Throw": {
+      "display_name": "Throw Exception (Throw)",
+      "description": "Explicitly raise a custom business exception or error signal to trigger outer TryCatch recovery branches"
+    },
+    "Switch": {
+      "display_name": "Switch Branch (Switch)",
+      "description": "Evaluate target variable or expression, match against mapped keys, and invoke corresponding subflow"
+    },
+    "Jump": {
+      "display_name": "Jump to Label (Jump)",
+      "description": "Unconditionally jump to specified workflow step or label node"
     }
   }
 }

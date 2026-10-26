@@ -58,6 +58,26 @@
     "LogicalOperator": {
       "display_name": "逻辑运算 (LogicalOperator)",
       "description": "对多个条件进行并且 (AND)、或者 (OR) 或取反 (NOT) 的逻辑组合计算"
+    },
+    "Wait": {
+      "display_name": "延时等待 (Wait)",
+      "description": "暂停执行等待指定时间（支持秒数、毫秒或随机范围如 1..5 秒）"
+    },
+    "Exit": {
+      "display_name": "退出流程 (Exit)",
+      "description": "直接终止当前自动化工作流程管线的执行"
+    },
+    "Throw": {
+      "display_name": "抛出异常 (Throw)",
+      "description": "主动抛出自定义业务异常或错误信号，触发外层 TryCatch 容错恢复分支"
+    },
+    "Switch": {
+      "display_name": "多路选择分支 (Switch)",
+      "description": "评估目标变量或表达式，匹配对应 Key 绑定的独立子流程包并直接调用执行"
+    },
+    "Jump": {
+      "display_name": "跳转 (Jump)",
+      "description": "无条件跳转到指定动作步骤或标签处继续执行"
     }
   }
 }

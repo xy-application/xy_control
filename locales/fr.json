@@ -57,7 +57,27 @@
     },
     "LogicalOperator": {
       "display_name": "Opération logique (LogicalOperator)",
-      "description": "对多个条件进行并且 (AND)、或者 (OR) 或取反 (NOT) 的逻辑组合计算"
+      "description": "Effectue des opérations logiques (ET, OU, NON) sur plusieurs conditions"
+    },
+    "Wait": {
+      "display_name": "Attente / Pause (Wait)",
+      "description": "Met en pause l'exécution pendant une durée spécifiée (secondes, millisecondes ou plages aléatoires)"
+    },
+    "Exit": {
+      "display_name": "Quitter le flux (Exit)",
+      "description": "Interrompt directement l'exécution du pipeline d'automatisation actuel"
+    },
+    "Throw": {
+      "display_name": "Lancer une exception (Throw)",
+      "description": "Lève une exception personnalisée pour déclencher les branches de récupération TryCatch"
+    },
+    "Switch": {
+      "display_name": "Aiguillage multiple (Switch)",
+      "description": "Évalue une variable ou expression cible et appelle le sous-flux correspondant"
+    },
+    "Jump": {
+      "display_name": "Sauter vers label (Jump)",
+      "description": "Sauter inconditionnellement vers l'étape de workflow ou l'étiquette spécifiée"
     }
   }
 }

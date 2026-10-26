@@ -57,7 +57,27 @@
     },
     "LogicalOperator": {
       "display_name": "論理演算 (LogicalOperator)",
-      "description": "对多个条件进行并且 (AND)、或者 (OR) 或取反 (NOT) 的逻辑组合计算"
+      "description": "複数の条件に対してかつ (AND)、または (OR)、否定 (NOT) の論理組み合わせ計算を行います"
+    },
+    "Wait": {
+      "display_name": "待機 (Wait)",
+      "description": "指定された時間だけ実行を一時停止します（秒、ミリ秒、またはランダム範囲に対応）"
+    },
+    "Exit": {
+      "display_name": "フロー終了 (Exit)",
+      "description": "現在の自動化ワークフローパイプラインの実行を直接終了します"
+    },
+    "Throw": {
+      "display_name": "例外スロー (Throw)",
+      "description": "カスタムビジネス例外やエラーシグナルを能動的にスローし、TryCatchリカバリ分岐をトリガーします"
+    },
+    "Switch": {
+      "display_name": "スイッチ分岐 (Switch)",
+      "description": "対象変数または式を評価し、対応するキーにバインドされたサブフローを呼び出します"
+    },
+    "Jump": {
+      "display_name": "ラベルへジャンプ (Jump)",
+      "description": "指定されたワークフローステップまたはラベルノードへ無条件にジャンプします"
     }
   }
 }
