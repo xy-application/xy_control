@@ -1,7 +1,7 @@
 {
   "plugin_id": "xy_control",
   "name": "流程逻辑与循环控制 (Control Flow)",
-  "version": "0.53.0",
+  "version": "0.56.0",
   "group": "Control",
   "group_icon": "🔀",
   "description": "提供自动化流程中的如果/否则条件判断、循环重复执行、变量赋值计算、调用独立子流程与出错自动重试等核心控制能力",
@@ -21,7 +21,12 @@
         "invoke",
         "call package",
         "subflow",
-        "subroutine"
+        "subroutine",
+        "子程序",
+        "嵌入Tab",
+        "Invoke",
+        "invoke_tab",
+        "package"
       ],
       "fields": [
         {
@@ -70,6 +75,14 @@
           ],
           "description": "是否为子流程启用独立的局部变量作用域 (推荐 true)"
         }
+      ],
+      "aliases": [
+        "调用子流程",
+        "調用子流程",
+        "Invoke Subflow",
+        "Call Package",
+        "サブフロー呼び出し",
+        "서브플로우 호출"
       ]
     },
     {
@@ -85,16 +98,20 @@
         "提前退出",
         "break",
         "exit loop",
-        "terminate loop"
+        "terminate loop",
+        "Break",
+        "exit_loop",
+        "abort_subflow"
       ],
       "fields": [
         {
           "name": "break_type",
           "display_name": "中断目标",
           "intrinsic_type": "Enum",
+          "enum_type": "BreakType",
           "required": true,
           "group": "中断目标",
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "loop",
           "presets": [
             "loop",
@@ -102,6 +119,14 @@
           ],
           "description": "选择跳出循环 (loop) 或退出子流程 (subflow)"
         }
+      ],
+      "aliases": [
+        "跳出循环",
+        "跳出循環",
+        "Break Loop",
+        "Exit Loop",
+        "ループ脱出",
+        "루프 탈출"
       ]
     },
     {
@@ -119,7 +144,23 @@
         "next iteration",
         "skip iteration"
       ],
-      "fields": []
+      "fields": [],
+      "aliases": [
+        "继续循环",
+        "跳过本轮",
+        "下一轮循环",
+        "繼續迴圈",
+        "跳過本輪",
+        "continue loop",
+        "next iteration",
+        "skip iteration",
+        "次の繰り返しへ",
+        "ループ継続",
+        "다음 반복으로",
+        "루프 계속",
+        "Schleife fortsetzen",
+        "continuer la boucle"
+      ]
     },
     {
       "tag": "Return",
@@ -135,7 +176,11 @@
         "提前返回",
         "return",
         "exit subflow",
-        "return value"
+        "return value",
+        "退出子包",
+        "Return",
+        "exit_package",
+        "yield"
       ],
       "fields": [
         {
@@ -148,6 +193,14 @@
           "presets": [],
           "description": "回传给调用方 (Invoke) 的结果值或变量表达式"
         }
+      ],
+      "aliases": [
+        "退出子包并返回值",
+        "退出子包並返回值",
+        "Return Value",
+        "Exit Package",
+        "戻り値",
+        "반환값"
       ]
     },
     {
@@ -165,7 +218,11 @@
         "while",
         "while loop",
         "conditional loop",
-        "poll"
+        "poll",
+        "While",
+        "while_loop",
+        "condition_loop",
+        "loop_until"
       ],
       "fields": [
         {
@@ -211,6 +268,14 @@
           ],
           "description": "每次循环迭代前的等待时间 (毫秒)"
         }
+      ],
+      "aliases": [
+        "条件循环",
+        "條件迴圈",
+        "While Loop",
+        "Conditional Loop",
+        "条件付き繰り返し",
+        "조건 반복"
       ]
     },
     {
@@ -229,16 +294,22 @@
         "for loop",
         "iterate",
         "foreach",
-        "loop"
+        "loop",
+        "计数循环",
+        "For",
+        "for_loop",
+        "count",
+        "range"
       ],
       "fields": [
         {
           "name": "mode",
           "display_name": "循环类型",
           "intrinsic_type": "Enum",
+          "enum_type": "ForLoopMode",
           "required": true,
           "group": "循环规则",
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "count",
           "presets": [
             "count",
@@ -288,6 +359,15 @@
           ],
           "description": "存储当前迭代项的变量名前缀 (默认自动以节点 ID 注入)"
         }
+      ],
+      "aliases": [
+        "计数与遍历循环",
+        "計數與遍歷迴圈",
+        "For Loop",
+        "Count Loop",
+        "Foreach Loop",
+        "繰り返し",
+        "반복문"
       ]
     },
     {
@@ -305,7 +385,12 @@
         "if",
         "condition",
         "branch",
-        "compare"
+        "compare",
+        "条件分支",
+        "If",
+        "if_condition",
+        "equal",
+        "greater"
       ],
       "fields": [
         {
@@ -323,9 +408,10 @@
           "name": "operator",
           "display_name": "比较关系",
           "intrinsic_type": "Enum",
+          "enum_type": "ConditionOperator",
           "required": true,
           "group": "条件表达式",
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "==",
           "presets": [
             "==",
@@ -352,6 +438,14 @@
           "presets": [],
           "description": "比对目标基准值或变量"
         }
+      ],
+      "aliases": [
+        "条件分支",
+        "條件分支",
+        "If Branch",
+        "Condition Check",
+        "条件分岐",
+        "조건 분기"
       ]
     },
     {
@@ -369,7 +463,12 @@
         "try catch",
         "retry",
         "exception",
-        "error handling"
+        "error handling",
+        "错误捕获",
+        "TryCatch",
+        "try",
+        "catch",
+        "finally"
       ],
       "fields": [
         {
@@ -413,6 +512,14 @@
           ],
           "description": "捕获到异常时，用于保存错误描述的变量名"
         }
+      ],
+      "aliases": [
+        "异常处理",
+        "異常處理",
+        "Try Catch",
+        "Error Handling",
+        "例外処理",
+        "예외 처리"
       ]
     },
     {
@@ -432,16 +539,26 @@
         "嵌入代码",
         "code",
         "script",
-        "run script"
+        "run script",
+        "代码块",
+        "脚本执行",
+        "Python",
+        "PowerShell",
+        "Bash",
+        "Cmd",
+        "Code",
+        "execute_code",
+        "run_script"
       ],
       "fields": [
         {
           "name": "script_type",
           "display_name": "脚本解释器",
           "intrinsic_type": "Enum",
+          "enum_type": "ScriptType",
           "required": true,
           "group": "脚本类型",
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "auto",
           "presets": [
             "auto",
@@ -492,6 +609,14 @@
           ],
           "description": "脚本执行超时时间 (秒)"
         }
+      ],
+      "aliases": [
+        "代码块执行",
+        "代碼塊執行",
+        "Execute Code",
+        "Run Script",
+        "コード実行",
+        "코드 실행"
       ]
     },
     {
@@ -510,7 +635,10 @@
         "set variable",
         "expression",
         "eval",
-        "calculate"
+        "calculate",
+        "Assign",
+        "set_variable",
+        "var"
       ],
       "fields": [
         {
@@ -539,6 +667,14 @@
           "presets": [],
           "description": "待计算的表达式或需要赋予的值 (支持 ${var} 变量插值)"
         }
+      ],
+      "aliases": [
+        "变量赋值",
+        "變數賦值",
+        "Assign Variable",
+        "Set Variable",
+        "変数代入",
+        "변수 할당"
       ]
     },
     {
@@ -584,6 +720,20 @@
           "presets": [],
           "description": "该区块步骤的详细说明或注释"
         }
+      ],
+      "aliases": [
+        "操作组",
+        "逻辑块",
+        "步骤归类",
+        "操作組",
+        "邏輯區塊",
+        "action group",
+        "sequence block",
+        "step region",
+        "グループ処理",
+        "시퀀스 그룹",
+        "Aktionsgruppe",
+        "Groupe d'actions"
       ]
     },
     {
@@ -607,7 +757,10 @@
         "add",
         "subtract",
         "multiply",
-        "divide"
+        "divide",
+        "算术计算",
+        "ArithmeticCalculate",
+        "math_op"
       ],
       "fields": [
         {
@@ -625,9 +778,10 @@
           "name": "operator",
           "display_name": "运算符",
           "intrinsic_type": "Enum",
+          "enum_type": "ArithmeticOperator",
           "required": true,
           "group": "算术表达式",
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "+",
           "presets": [
             "+",
@@ -662,6 +816,13 @@
           ],
           "description": "用于接收计算结果的变量名 (可选)"
         }
+      ],
+      "aliases": [
+        "算术计算",
+        "算術計算",
+        "Arithmetic Calculate",
+        "Math Calculation",
+        "산술 계산"
       ]
     },
     {
@@ -681,7 +842,12 @@
         "compare",
         "equal",
         "greater",
-        "less"
+        "less",
+        "关系比较",
+        "RelationalOperator",
+        "equals",
+        "greater_than",
+        "contains"
       ],
       "fields": [
         {
@@ -699,9 +865,10 @@
           "name": "operator",
           "display_name": "运算符",
           "intrinsic_type": "Enum",
+          "enum_type": "RelationalOperator",
           "required": true,
           "group": "关系表达式",
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "==",
           "presets": [
             "==",
@@ -737,6 +904,13 @@
           ],
           "description": "存储布尔比对结果 (1 或 0) 的变量名 (可选)"
         }
+      ],
+      "aliases": [
+        "关系与关系比较",
+        "關係比較運算",
+        "Relational Operator",
+        "Comparison Operator",
+        "関係演算"
       ]
     },
     {
@@ -755,7 +929,12 @@
         "NOT",
         "logical",
         "boolean",
-        "logic"
+        "logic",
+        "LogicalOperator",
+        "and",
+        "or",
+        "not",
+        "xor"
       ],
       "fields": [
         {
@@ -776,9 +955,10 @@
           "name": "operator",
           "display_name": "逻辑运算符",
           "intrinsic_type": "Enum",
+          "enum_type": "LogicalOperator",
           "required": true,
           "group": "逻辑运算",
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "AND",
           "presets": [
             "AND",
@@ -795,7 +975,9 @@
           "group": "逻辑运算",
           "visible_if": {
             "field": "operator",
-            "not_one_of": ["NOT"]
+            "not_one_of": [
+              "NOT"
+            ]
           },
           "default_type": "string",
           "default_value": "true",
@@ -817,6 +999,14 @@
           ],
           "description": "用于接收布尔运算结果的变量名 (可选)"
         }
+      ],
+      "aliases": [
+        "逻辑与或非运算",
+        "邏輯與或非運算",
+        "Logical Operator",
+        "Boolean Logic",
+        "論理演算",
+        "논리 연산"
       ]
     },
     {
@@ -824,7 +1014,7 @@
       "display_name": "延时等待 (Wait)",
       "icon": "⏱",
       "platforms": "All",
-      "description": "暂停执行等待指定时间（支持秒数、毫秒或随机范围如 1..5 秒）",
+      "description": "暂停执行等待指定时间（单位：毫秒，支持整数或随机范围如 500..2000）",
       "keywords": [
         "wait",
         "sleep",
@@ -832,46 +1022,126 @@
         "pause",
         "延时等待",
         "等待",
-        "暂停"
+        "暂停",
+        "休眠",
+        "延时",
+        "Wait",
+        "等待时长",
+        "等待秒数",
+        "等待时间",
+        "毫秒",
+        "固定休眠"
       ],
       "fields": [
         {
           "name": "value",
-          "display_name": "等待时长(秒/范围)",
-          "intrinsic_type": "Real",
+          "display_name": "等待时长(毫秒/范围)",
+          "intrinsic_type": "Integer",
           "required": true,
           "group": "时长配置",
           "default_type": "number",
-          "default_value": "1",
+          "default_value": "1000",
           "presets": [
-            "0.5",
-            "1",
-            "2",
-            "5",
-            "1..5"
+            "100",
+            "500",
+            "1000",
+            "2000",
+            "5000",
+            "500..2000"
           ],
-          "description": "等待时长数值（支持浮点秒数或随机范围，如 1..5 秒）"
+          "description": "等待时长数值（单位：毫秒，支持整数或随机范围，如 500..2000 毫秒）"
         }
       ],
-      "output_type": "None"
+      "output_type": "None",
+      "aliases": [
+        "延时等待",
+        "等待",
+        "休眠",
+        "固定/随机休眠 (Wait)",
+        "固定/随机休眠",
+        "固定/隨機休眠",
+        "Wait Delay",
+        "Sleep Duration",
+        "待機休眠",
+        "지연 대기"
+      ]
     },
     {
       "tag": "Exit",
       "display_name": "退出流程 (Exit)",
       "icon": "🚪",
       "platforms": "All",
-      "description": "直接终止当前自动化工作流程管线的执行",
+      "description": "直接终止当前自动化工作流程管线的执行，并向调用方或操作系统返回指定的进程退出码",
       "keywords": [
         "exit",
         "quit",
         "terminate",
         "stop",
+        "exit_code",
         "退出流程",
         "终止流程",
-        "停止执行"
+        "停止执行",
+        "退出",
+        "终止",
+        "结束流程",
+        "停止",
+        "退出码",
+        "返回值"
       ],
-      "fields": [],
-      "output_type": "None"
+      "fields": [
+        {
+          "name": "exit_code",
+          "display_name": "退出码 (Exit Code)",
+          "intrinsic_type": "Integer",
+          "group": "退出配置",
+          "default_type": "number",
+          "default_value": "0",
+          "presets": [
+            "0",
+            "1",
+            "2"
+          ],
+          "description": "executor 进程返回给外部程序/操作系统的退出码（0-255；0 表示正常成功，非 0 表示自定义状态或失败，支持变量引用）"
+        },
+        {
+          "name": "reason",
+          "display_name": "退出原因 (可选)",
+          "intrinsic_type": "String",
+          "group": "退出配置",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "可选的退出原因说明（写入执行日志与事件，便于调用方与控制台排查，支持变量引用）"
+        }
+      ],
+      "output_type": "None",
+      "aliases": [
+        "退出程序",
+        "停止运行",
+        "结束运行",
+        "退出流程",
+        "停止执行",
+        "結束執行",
+        "退出程式",
+        "停止執行",
+        "結束流程",
+        "exit",
+        "quit",
+        "stop execution",
+        "terminate script",
+        "halt",
+        "終了",
+        "プログラム終了",
+        "実行停止",
+        "종료",
+        "실행 중지",
+        "스크립트 종료",
+        "beenden",
+        "ausführung stoppen",
+        "quitter",
+        "terminer l'exécution",
+        "arrêter"
+      ]
     },
     {
       "tag": "Throw",
@@ -887,7 +1157,10 @@
         "抛出异常",
         "主动报错",
         "业务异常",
-        "触发错误"
+        "触发错误",
+        "Throw",
+        "exception",
+        "raise_error"
       ],
       "fields": [
         {
@@ -919,7 +1192,15 @@
           "description": "业务错误代码或分类标识"
         }
       ],
-      "output_type": "None"
+      "output_type": "None",
+      "aliases": [
+        "抛出异常",
+        "拋出異常",
+        "Throw Exception",
+        "Raise Error",
+        "例外スロー",
+        "예외 발생"
+      ]
     },
     {
       "tag": "Switch",
@@ -936,7 +1217,11 @@
         "subflow",
         "多路选择",
         "条件分支",
-        "状态机"
+        "状态机",
+        "多分支选择",
+        "Switch",
+        "select",
+        "match_case"
       ],
       "fields": [
         {
@@ -968,7 +1253,15 @@
           "description": "匹配值到关联子流程包名的 JSON 字典映射表"
         }
       ],
-      "output_type": "Mixed"
+      "output_type": "Mixed",
+      "aliases": [
+        "多分支选择",
+        "多分支選擇",
+        "Switch Case",
+        "Multi-branch Switch",
+        "スイッチ分岐",
+        "다중 분기 선택"
+      ]
     },
     {
       "tag": "Jump",
@@ -982,7 +1275,10 @@
         "流程跳转",
         "goto",
         "jump",
-        "branch"
+        "branch",
+        "Goto",
+        "Jump",
+        "goto_node"
       ],
       "fields": [
         {
@@ -997,7 +1293,17 @@
           "description": "跳转的目标动作标签或节点标识"
         }
       ],
-      "output_type": "None"
+      "output_type": "None",
+      "aliases": [
+        "跳转",
+        "跳轉",
+        "Jump",
+        "Goto Node",
+        "ジャンプ",
+        "점프",
+        "Springen",
+        "Sauter vers"
+      ]
     }
   ]
 }

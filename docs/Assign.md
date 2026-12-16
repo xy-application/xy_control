@@ -7,8 +7,8 @@
 
 ## 运行参数
 
-- `target_variable`: 目标变量名 (String)，用于接收计算结果的变量名称。
-- `expression`: 计算表达式 (MixedType)，支持模板插值、数值四则运算、字符串拼接或变量引用。
+- `target_variable` (String)：目标变量名，用于接收计算结果的变量名称。
+- `expression` (String)：计算表达式，支持模板插值、数值四则运算、字符串拼接或变量引用。
 
 ## 输出
 

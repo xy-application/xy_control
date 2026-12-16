@@ -1,59 +1,59 @@
 {
-  "name": "流程逻辑与循环控制 (Control Flow)",
-  "description": "提供自动化流程中的如果/否则条件判断、循环重复执行、变量赋值计算、调用独立子流程与出错自动重试等核心控制能力",
+  "name": "流程邏輯與循環控制 (Control Flow)",
+  "description": "提供自動化流程中的如果/否則條件判斷、迴圈重複執行、變數賦值計算、調用獨立子流程與出錯自動重試等核心控制能力",
   "group": "流程控制",
   "actions": {
     "Invoke": {
       "display_name": "調用子程式 (Invoke)",
-      "description": "调用已保存的独立子流程，支持传入参数并获取执行结果，方便模块化复用"
+      "description": "調用已儲存的獨立子流程，支援傳入參數並獲取執行結果，方便模組化複用"
     },
     "Break": {
       "display_name": "跳出迴圈 (Break)",
-      "description": "立即终止并跳出当前的循环，或者提前退出流程"
+      "description": "立即終止並跳出當前的迴圈，或者提前退出流程"
     },
     "Continue": {
       "display_name": "繼續迴圈 (Continue)",
-      "description": "跳过当前循环剩余的步骤，直接开始下一次循环"
+      "description": "跳過當前迴圈剩餘的步驟，直接開始下一次迴圈"
     },
     "Return": {
       "display_name": "返回 (Return)",
-      "description": "退出当前子流程，并把计算好的数据结果返回给上一级流程"
+      "description": "退出當前子流程，並把計算好的資料結果返回給上一級流程"
     },
     "While": {
       "display_name": "條件迴圈 (While)",
-      "description": "只要满足指定条件就一直重复执行，支持设置最大执行次数防止死循环"
+      "description": "只要滿足指定條件就一直重複執行，支援設定最大執行次數防止死循環"
     },
     "For": {
       "display_name": "迴圈遍歷 (For)",
-      "description": "循环执行指定次数，或按数值范围、或逐个遍历列表中的每项内容"
+      "description": "迴圈執行指定次數，或按數值範圍、或逐個遍歷清單中的每項內容"
     },
     "If": {
       "display_name": "條件分支 (If)",
-      "description": "判断条件是否成立（如等于、大于、小于或包含），成立则执行对应步骤"
+      "description": "判斷條件是否成立（如等於、大於、小於或包含），成立則執行對應步驟"
     },
     "TryCatch": {
       "display_name": "例外捕獲 (TryCatch)",
-      "description": "捕获流程执行中出现的错误并自动重试，出错时执行容错恢复步骤，防止流程中断"
+      "description": "捕獲流程執行中出現的錯誤並自動重試，出錯時執行容錯恢復步驟，防止流程中斷"
     },
     "Code": {
       "display_name": "執行程式碼 (Code)",
-      "description": "在流程中直接运行一段 Python、PowerShell、CMD 或 Bash 脚本代码并获取输出结果"
+      "description": "在流程中直接運行一段 Python、PowerShell、CMD 或 Bash 指令碼程式碼並獲取輸出結果"
     },
     "Assign": {
       "display_name": "變數賦值 (Assign)",
-      "description": "给变量赋值或进行公式计算，用于暂存中间数据"
+      "description": "給變數賦值或進行公式計算，用於暫存中間資料"
     },
     "GroupAction": {
       "display_name": "動作分組 (GroupAction)",
-      "description": "将多个步骤整理折叠为一个逻辑分组，让流程图更加清晰整洁"
+      "description": "將多個步驟整理折疊為一個邏輯分組，讓流程圖更加清晰整潔"
     },
     "ArithmeticCalculate": {
       "display_name": "算術計算 (ArithmeticCalculate)",
-      "description": "对两个数字进行加、减、乘、除或取余计算，并保存计算结果"
+      "description": "對兩個數字進行加、減、乘、除或取餘計算，並儲存計算結果"
     },
     "RelationalOperator": {
       "display_name": "關係比較 (RelationalOperator)",
-      "description": "对比两项数据是否相等、大于或小于，输出判断结果 (是或否)"
+      "description": "對比兩項資料是否相等、大於或小於，輸出判斷結果 (是或否)"
     },
     "LogicalOperator": {
       "display_name": "邏輯運算 (LogicalOperator)",
