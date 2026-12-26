@@ -1,7 +1,7 @@
 {
   "plugin_id": "xy_control",
   "name": "流程逻辑与循环控制 (Control Flow)",
-  "version": "0.56.0",
+  "version": "0.57.0",
   "group": "Control",
   "group_icon": "🔀",
   "description": "提供自动化流程中的如果/否则条件判断、循环重复执行、变量赋值计算、调用独立子流程与出错自动重试等核心控制能力",
@@ -208,6 +208,10 @@
       "display_name": "条件循环 (While)",
       "icon": "🔁",
       "platforms": "All",
+      "supported_action_modes": [
+        "for"
+      ],
+      "default_action_mode": "for",
       "description": "只要满足指定条件就一直重复执行，支持设置最大执行次数防止死循环",
       "keywords": [
         "while循环",
@@ -283,6 +287,10 @@
       "display_name": "循环遍历 (For)",
       "icon": "🔄",
       "platforms": "All",
+      "supported_action_modes": [
+        "for"
+      ],
+      "default_action_mode": "for",
       "description": "循环执行指定次数，或按数值范围、或逐个遍历列表中的每项内容",
       "keywords": [
         "循环",
