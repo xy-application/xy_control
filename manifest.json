@@ -1,7 +1,7 @@
 {
   "plugin_id": "xy_control",
   "name": "流程逻辑与循环控制 (Control Flow)",
-  "version": "0.57.0",
+  "version": "0.57.1",
   "group": "Control",
   "group_icon": "🔀",
   "description": "提供自动化流程中的如果/否则条件判断、循环重复执行、变量赋值计算、调用独立子流程与出错自动重试等核心控制能力",
